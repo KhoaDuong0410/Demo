@@ -1,0 +1,247 @@
+:root{--wine:#240a2e;--rose:#b84a78;--blush:#ffb3cb;--gold:#ffdca8;--paper:#fff3ee;--ink:#4a1d3a;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#fff3ee}}
+:root[data-theme="dark"]{--paper:#fff3ee}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:linear-gradient(var(--wine) 0%,#5a2350 55%,var(--rose) 100%);color:#fff;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;overflow:hidden}
+.bokeh{position:fixed;inset:0;z-index:0;overflow:hidden}
+.bokeh i{position:absolute;border-radius:50%;filter:blur(7px);opacity:.22;animation:float linear infinite}
+@keyframes float{from{transform:translateY(0)}to{transform:translateY(-120vh)}}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:2;touch-action:none}
+main{position:relative;z-index:3;pointer-events:none;height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding:calc(4vh + env(safe-area-inset-top,0px)) 16px 0}
+h1{font-family:"Dancing Script",cursive;font-weight:700;margin:0;font-size:clamp(2.4rem,9vw,4.4rem);line-height:1.05;
+  color:var(--gold);text-shadow:0 0 30px rgba(255,150,190,.7)}
+.sub{margin:.5rem 0 0;opacity:.9}
+.btn{font:inherit;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);border-radius:999px;
+  padding:.55rem 1.2rem;cursor:pointer;pointer-events:auto}
+.btn:hover{background:rgba(255,255,255,.24)}
+.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.btn[aria-pressed="true"]{background:rgba(255,122,162,.4)}
+.music{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;z-index:5;font-size:.85rem;padding:.45rem .9rem}
+.open{margin-top:1.1rem;font-size:1.05rem;background:rgba(255,122,162,.45)}
+.count{position:fixed;bottom:calc(1.6vh + env(safe-area-inset-bottom,0px));left:0;right:0;z-index:3;font-size:.85rem;opacity:.85;
+  font-variant-numeric:tabular-nums}
+.letter{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(20,5,25,.7)}
+.letter[hidden]{display:none}
+.card{width:min(440px,100%);max-height:80vh;overflow:auto;background:var(--paper);color:var(--ink);border-radius:8px;
+  padding:1.6rem 1.5rem 1.2rem;box-shadow:0 20px 60px rgba(0,0,0,.5);text-align:left}
+.card p{font-family:"Dancing Script",cursive;font-size:1.45rem;line-height:1.45;margin:0;white-space:pre-wrap;min-height:12em}
+.card .btn{display:block;margin:1rem auto 0;color:var(--ink);border-color:var(--ink);background:transparent}
+@media (prefers-reduced-motion:reduce){.bokeh i{animation:none}}
+.gift-pop{position:fixed;z-index:6;max-width:min(260px,80vw);background:var(--paper);color:var(--ink);border-radius:12px;
+  padding:.7rem 1rem;font-size:.95rem;box-shadow:0 8px 30px rgba(0,0,0,.4);opacity:0;pointer-events:none;
+  transform:translate(-50%,-115%);transition:opacity .2s;text-align:center}
+.gift-pop.show{opacity:1}
+.gift-pop b{display:block;font-family:"Dancing Script",cursive;font-size:1.3rem;color:#b5365f}
+.photo{position:fixed;inset:0;z-index:11;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(20,5,25,.75)}
+.photo[hidden]{display:none}
+.frame{background:var(--paper);padding:12px 12px 8px;border-radius:4px;box-shadow:0 20px 60px rgba(0,0,0,.55);
+  max-width:min(440px,92vw);text-align:center;animation:bung .45s cubic-bezier(.2,.9,.3,1.2)}
+.frame img{display:block;max-width:100%;max-height:62vh;margin:0 auto;border-radius:2px}
+.frame p{font-family:"Dancing Script",cursive;font-size:1.4rem;color:var(--ink);margin:.5rem 0 0}
+.frame .btn{color:var(--ink);border-color:var(--ink);background:transparent;margin:.4rem 0 .2rem}
+@keyframes bung{from{transform:scale(.05) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.frame{animation:none}}
+
+
+/* ===== ROMANTIC EFFECTS ===== */
+
+#romantic-effects {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+/* Trái tim bay */
+.floating-heart {
+    position: absolute;
+    bottom: -40px;
+    color: #ff9fbd;
+    font-size: 20px;
+    opacity: 0;
+    animation: heartFloat linear forwards;
+    text-shadow: 0 0 12px #ff7aa2;
+}
+
+@keyframes heartFloat {
+    0% {
+        transform: translateY(0) rotate(0deg) scale(.5);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: .8;
+    }
+
+    80% {
+        opacity: .7;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(35deg) scale(1.4);
+        opacity: 0;
+    }
+}
+
+/* Trái tim khi chạm */
+.heart-burst {
+    position: fixed;
+    pointer-events: none;
+    z-index: 20;
+    font-size: 20px;
+    animation: heartBurst 1s ease-out forwards;
+}
+
+@keyframes heartBurst {
+    0% {
+        transform: translate(0, 0) scale(.3);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(var(--tx), var(--ty)) scale(1.5) rotate(40deg);
+        opacity: 0;
+    }
+}
+
+/* Ánh sáng lấp lánh */
+.romantic-sparkle {
+    position: absolute;
+    color: #fff0bd;
+    font-size: 12px;
+    animation: sparkle 2s ease-in-out infinite;
+    text-shadow: 0 0 10px #fff, 0 0 20px #ff9fbd;
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        opacity: .15;
+        transform: scale(.5) rotate(0deg);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.5) rotate(90deg);
+    }
+}
+
+/* Tiêu đề nhịp đập */
+h1 {
+    animation: titleGlow 3s ease-in-out infinite;
+}
+
+@keyframes titleGlow {
+    0%, 100% {
+        text-shadow: 0 0 15px rgba(255,150,190,.5);
+    }
+
+    50% {
+        text-shadow:
+            0 0 15px #ffb3cb,
+            0 0 35px #ff7aa2,
+            0 0 55px #ff4f91;
+    }
+}
+
+/* Nút mở thư lung linh */
+.open {
+    animation: buttonPulse 2s ease-in-out infinite;
+}
+
+@keyframes buttonPulse {
+    0%, 100% {
+        box-shadow: 0 0 5px rgba(255,122,162,.2);
+    }
+
+    50% {
+        box-shadow: 0 0 25px rgba(255,122,162,.7);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .floating-heart,
+    .heart-burst,
+    .romantic-sparkle,
+    h1,
+    .open {
+        animation: none !important;
+    }
+}
+
+/* ===== ROMANTIC CHRISTMAS V2 (mặt trăng, cánh hoa, tuyết pha lê, sao băng) ===== */
+
+.moon {
+    position: fixed;
+    top: calc(10px + env(safe-area-inset-top, 0px));
+    left: 14px;
+    z-index: 1;
+    pointer-events: none;
+    font-size: 36px;
+    line-height: 1;
+    color: #fff3c8;
+    text-shadow: 0 0 18px #fff3c8, 0 0 40px #ffb3cb;
+    animation: moonGlow 4s ease-in-out infinite;
+}
+
+@keyframes moonGlow {
+    50% { text-shadow: 0 0 26px #fff3c8, 0 0 60px #ff9fbd; }
+}
+
+.rose-petal {
+    position: fixed;
+    top: -30px;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0;
+    animation: petalFall linear forwards;
+}
+
+@keyframes petalFall {
+    0%   { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+    10%  { opacity: .9; }
+    100% { transform: translate(var(--drift), 110vh) rotate(360deg); opacity: 0; }
+}
+
+.crystal-snow {
+    position: fixed;
+    top: -30px;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0;
+    color: #e8f6ff;
+    text-shadow: 0 0 10px #fff;
+    animation: crystalFall linear forwards;
+}
+
+@keyframes crystalFall {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10%  { opacity: .85; }
+    100% { transform: translateY(110vh) rotate(200deg); opacity: 0; }
+}
+
+.shooting-star {
+    position: fixed;
+    z-index: 1;
+    pointer-events: none;
+    width: 110px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, rgba(255,255,255,0), #fff);
+    box-shadow: 0 0 8px #fff;
+    opacity: 0;
+    animation: shoot 1.3s ease-out forwards;
+}
+
+@keyframes shoot {
+    0%   { transform: rotate(145deg) translateX(0); opacity: 1; }
+    100% { transform: rotate(145deg) translateX(320px); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .moon, .rose-petal, .crystal-snow, .shooting-star { animation: none !important; }
+}
